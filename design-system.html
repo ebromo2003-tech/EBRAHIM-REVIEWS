@@ -782,7 +782,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     @media(max-width:700px) { .docs-intro { padding:28px 20px; margin-top:106px; }.docs-intro p { font-size:16px; }.docs-section { padding-block:40px; }.docs-heading h2 { font-size:28px; }.palette { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }.logo-grid { gap:18px; }.type-row { grid-template-columns:minmax(0,1fr); gap:12px; }.type-title { font-size:31px; }.type-heading { font-size:27px; }.type-row code { display:inline; }.state-grid { grid-template-columns:minmax(0,1fr); }.state-item { padding:18px; }.elevations { grid-template-columns:minmax(0,1fr); gap:16px; }.geometry { gap:14px; }.token-table th,.token-table td { padding:12px 6px; font-size:13px; }.token-table code { font-size:12px; }.docs-end { flex-direction:column; align-items:flex-start; }.docs-intro h1 { font-size:32px; }.logo-card figcaption p { font-size:13px; }.logo-card figcaption strong { font-size:16px; } }
     @media(max-width:380px) { .logo-grid { grid-template-columns:minmax(0,1fr); }.swatch figcaption { padding:10px; }.swatch code { font-size:11px; }.geometry { grid-template-columns:minmax(0,1fr); }.button-row .action { inline-size:100%; } }
   </style>
-<meta name="tgn-release" content="d904d64f175f"></head>
+<meta name="tgn-release" content="c708d60b79f0"></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
     <symbol id="i-logo" viewBox="0 0 1254 1254"><image id="logo-image" href="site-assets/f582aa95f075.png" width="1254" height="1254"/></symbol>
@@ -879,10 +879,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       function createWhatsAppUrl(message, number = WHATSAPP_NUMBER) {
         return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
       }
-      const purchaseMessage = [
+      const purchaseMessage = title => [
         'السلام عليكم ورحمة الله وبركاته،',
         '',
-        `أرغب في طلب باقة ${product.title} لمراجعة الامتحان النهائي، بسعر ${formatPrice(product.priceBHD)} دينار بحريني.`,
+        `أرغب في طلب باقة ${title} لمراجعة الامتحان النهائي، بسعر ${formatPrice(product.priceBHD)} دينار بحريني.`,
         '',
         'تشمل الباقة:',
         ...product.includes.map(item => `- ${item}.`),
@@ -892,10 +892,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         'شكرًا لكم.'
       ].join('\n');
       const canOrder = product.available === true && product.orderMethod === 'whatsapp';
-      const orderUrls = {
-        'tgn-107': canOrder ? createWhatsAppUrl(purchaseMessage, product.orderContact) : null,
-        'tgn-221': createWhatsAppUrl(`السلام عليكم، أرغب في طلب مذكرة تقن 221 لمراجعة الامتحان النهائي بسعر ${formatPrice(product.priceBHD)} دينار بحريني. أرجو تزويدي بطريقة الدفع والاستلام.`)
-      };
+      const orderUrls = Object.fromEntries(['107', '221'].map(code => [
+        'tgn-' + code, canOrder ? createWhatsAppUrl(purchaseMessage('تقن ' + code), product.orderContact) : null
+      ]));
       const generalInquiryMessage = [
         'السلام عليكم ورحمة الله وبركاته،',
         '',
