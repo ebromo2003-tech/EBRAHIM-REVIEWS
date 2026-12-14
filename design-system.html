@@ -7,7 +7,7 @@
   <meta name="description" content="دليل الهوية والتفاعل لمراجعات إبراهيم علي: الأصول الأصلية والألوان والخطوط والمكونات الفعلية وحالاتها من موقع المراجعة.">
   <title>نظام التصميم | مراجعات إبراهيم علي</title>
   <link rel="icon" href="site-assets/391b25bdc22f.webp">
-  <!-- Generated from the current dashboard; shared CSS SHA-256: a1c54edb9fbf06b44e3f42d5c0dcab66ca507482d516491280f2e1406abec956 -->
+  <!-- Generated from the current dashboard; shared CSS SHA-256: 16c0ff1730b275d4c863515677d52006c104fcafe8414604eacbd8bb4d34eb0e -->
   <style id="tgn-design-system">
     /* ============================================================
        01. Original TGN fonts and design tokens
@@ -420,6 +420,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     /* 08. Future availability — no fictitious products or locks */
     .hero-foot { margin-block-start: 20px; padding-block-start: 16px; border-top: 1px solid #829b9f69; }
+    .memo-picker { width: min(100%, 740px); margin-inline: auto; }
+    .memo-picker h2 { margin-block-end: 12px; color: var(--navy); font-size: 22px; }
+    .memo-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .memo-choice { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border: 1px solid #bacdcb; background: #fffdf7; border-radius: 16px; color: var(--navy); text-decoration: none; text-align: start; }
+    .memo-choice img { width: 54px; height: auto; border-radius: 3px; box-shadow: 0 2px 6px #193b4b26; }
+    .choice-copy { display: grid; gap: 2px; }
+    .choice-copy strong { font-size: 22px; line-height: 1.45; }
+    .choice-copy > span { color: #49616f; font-size: 15px; }
+    .choice-arrow { margin-inline-start: auto; width: 27px; height: 27px; padding: 5px; border-radius: 50%; background: #e8f1ee; }
+    .memo-choice:focus-visible { outline: 3px solid #17698e; outline-offset: 2px; }
+    @media (hover: hover) { .memo-choice:hover { border-color: #518a88; background: #f3f8f4; } }
+    @media (max-width: 540px) { .memo-choices { grid-template-columns: 1fr; gap: 8px; } }
     .upcoming { inline-size: 100%; max-inline-size: 760px; margin-inline: auto; padding-inline: 6px; text-align: center; }
     .upcoming-heading { display: flex; align-items: center; justify-content: center; gap: 10px; color: #284a60; }
     .upcoming-heading .icon { inline-size: 21px; block-size: 21px; color: #517b79; }
@@ -458,7 +470,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .quiet-link { display: inline-flex; align-items: center; gap: 9px; min-block-size: 44px; color: #245f86; font-size: 15px; font-weight: 600; border-bottom: 1px solid #a9bfca; }
     .request-note { color: var(--ds-muted); font-size: 14px; line-height: 1.85; margin-block-start: 15px; }
     .book-stage { display: flex; align-items: center; justify-content: center; min-block-size: 420px; padding: 26px; border-radius: 22px; background: linear-gradient(140deg,#e9f0f1,#f4f5ed 70%,#f9f4e8); }
-    .book-stage img { inline-size: 245px; block-size: 346px; object-fit: contain; transform: rotate(-5deg); filter: drop-shadow(14px 16px 15px #193b4b22); }
+    .book-stage img { inline-size: 245px; block-size: 346px; object-fit: contain; filter: drop-shadow(0 8px 12px #193b4b26); }
     .explanations { display: block; }
     .explanations .section-intro { max-inline-size: 680px; margin-inline: auto; text-align: center; }
     .explanations .section-intro h2 { text-wrap: balance; }
@@ -770,7 +782,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     @media(max-width:700px) { .docs-intro { padding:28px 20px; margin-top:106px; }.docs-intro p { font-size:16px; }.docs-section { padding-block:40px; }.docs-heading h2 { font-size:28px; }.palette { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }.logo-grid { gap:18px; }.type-row { grid-template-columns:minmax(0,1fr); gap:12px; }.type-title { font-size:31px; }.type-heading { font-size:27px; }.type-row code { display:inline; }.state-grid { grid-template-columns:minmax(0,1fr); }.state-item { padding:18px; }.elevations { grid-template-columns:minmax(0,1fr); gap:16px; }.geometry { gap:14px; }.token-table th,.token-table td { padding:12px 6px; font-size:13px; }.token-table code { font-size:12px; }.docs-end { flex-direction:column; align-items:flex-start; }.docs-intro h1 { font-size:32px; }.logo-card figcaption p { font-size:13px; }.logo-card figcaption strong { font-size:16px; } }
     @media(max-width:380px) { .logo-grid { grid-template-columns:minmax(0,1fr); }.swatch figcaption { padding:10px; }.swatch code { font-size:11px; }.geometry { grid-template-columns:minmax(0,1fr); }.button-row .action { inline-size:100%; } }
   </style>
-<meta name="tgn-release" content="702b2c83a608"></head>
+<meta name="tgn-release" content="d904d64f175f"></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
     <symbol id="i-logo" viewBox="0 0 1254 1254"><image id="logo-image" href="site-assets/f582aa95f075.png" width="1254" height="1254"/></symbol>
@@ -814,8 +826,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </article></div><div><h3 style="margin-top:0">حالات صادقة</h3><div class="badge-row"><span class="available"><span class="availability-mark"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>متوفر للطلب</span><span class="available unavailable"><span class="availability-mark"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>غير متوفر حاليًا</span></div><p>لا تظهر شارة نجاح للمراجعات القادمة، ولا يبقى رابط شراء فعال عند عدم التوفر.</p></div></div><h3>التنقل</h3><nav class="example-nav nav-links" aria-label="مثال التنقل"><a href="#components" aria-current="location">الرئيسية</a><a href="#buttons">الإجراءات</a><a href="#motion">التفاعل</a></nav><h3>خطوات الطلب</h3><div class="explanations">
         <div class="section-intro"><span class="section-label">02 / طريقة الطلب</span><h2 id="system-flow-title">مراجعتك، بخطوات واضحة.</h2><p class="body-copy">اختر المذكرة وأرسل طلبك عبر واتساب، ثم اتبع تعليمات الدفع والاستلام.</p></div>
         <ol class="steps" role="list">
-          <li><span class="step-number" aria-hidden="true">01</span><div><h3>اختر المراجعة</h3><p>اختر تقن 107 أو تقن 221 واطّلع على تفاصيل المذكرة وسعرها.</p><a class="quiet-link" href="dashboard.html#reviews">استعرض المذكرتين<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
-          <li><span class="step-number" aria-hidden="true">02</span><div><h3>أرسل طلبك</h3><p>افتح واتساب وأرسل رسالة الطلب الجاهزة، ثم اتبع تعليمات الدفع التي تصلك في المحادثة.</p><a class="action primary step-action" href="dashboard.html#reviews"><span class="button-fill" aria-hidden="true"></span><span>اختر مذكرة للطلب</span><span class="button-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div></li>
+          <li><span class="step-number" aria-hidden="true">01</span><div><h3>اختر المراجعة</h3><p>اختر تقن 107 أو تقن 221 واطّلع على تفاصيل المذكرة وسعرها.</p><a class="quiet-link" href="dashboard.html#choose-booklet">استعرض المذكرتين<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
+          <li><span class="step-number" aria-hidden="true">02</span><div><h3>أرسل طلبك</h3><p>افتح واتساب وأرسل رسالة الطلب الجاهزة، ثم اتبع تعليمات الدفع التي تصلك في المحادثة.</p><a class="action primary step-action" href="dashboard.html#choose-booklet"><span class="button-fill" aria-hidden="true"></span><span>اختر مذكرة للطلب</span><span class="button-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div></li>
           <li><span class="step-number" aria-hidden="true">03</span><div><h3>استلم المذكرة</h3><p>بعد تأكيد الطلب والتحقق من الدفع، تصلك تفاصيل استلام المذكرة التي اخترتها.</p><a class="quiet-link" href="dashboard.html#contact">للمساعدة ومتابعة الطلب<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
         </ol>
       </div><h3>التذييل</h3><p>تعريف مختصر بالعلامة، وروابط واضحة، ووسائل تواصل رسمية بنمط ثانوي.</p><div class="footer-sample"><footer class="footer width">

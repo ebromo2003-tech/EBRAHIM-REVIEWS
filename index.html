@@ -420,6 +420,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     /* 08. Future availability — no fictitious products or locks */
     .hero-foot { margin-block-start: 20px; padding-block-start: 16px; border-top: 1px solid #829b9f69; }
+    .memo-picker { width: min(100%, 740px); margin-inline: auto; }
+    .memo-picker h2 { margin-block-end: 12px; color: var(--navy); font-size: 22px; }
+    .memo-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .memo-choice { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border: 1px solid #bacdcb; background: #fffdf7; border-radius: 16px; color: var(--navy); text-decoration: none; text-align: start; }
+    .memo-choice img { width: 54px; height: auto; border-radius: 3px; box-shadow: 0 2px 6px #193b4b26; }
+    .choice-copy { display: grid; gap: 2px; }
+    .choice-copy strong { font-size: 22px; line-height: 1.45; }
+    .choice-copy > span { color: #49616f; font-size: 15px; }
+    .choice-arrow { margin-inline-start: auto; width: 27px; height: 27px; padding: 5px; border-radius: 50%; background: #e8f1ee; }
+    .memo-choice:focus-visible { outline: 3px solid #17698e; outline-offset: 2px; }
+    @media (hover: hover) { .memo-choice:hover { border-color: #518a88; background: #f3f8f4; } }
+    @media (max-width: 540px) { .memo-choices { grid-template-columns: 1fr; gap: 8px; } }
     .upcoming { inline-size: 100%; max-inline-size: 760px; margin-inline: auto; padding-inline: 6px; text-align: center; }
     .upcoming-heading { display: flex; align-items: center; justify-content: center; gap: 10px; color: #284a60; }
     .upcoming-heading .icon { inline-size: 21px; block-size: 21px; color: #517b79; }
@@ -458,7 +470,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .quiet-link { display: inline-flex; align-items: center; gap: 9px; min-block-size: 44px; color: #245f86; font-size: 15px; font-weight: 600; border-bottom: 1px solid #a9bfca; }
     .request-note { color: var(--ds-muted); font-size: 14px; line-height: 1.85; margin-block-start: 15px; }
     .book-stage { display: flex; align-items: center; justify-content: center; min-block-size: 420px; padding: 26px; border-radius: 22px; background: linear-gradient(140deg,#e9f0f1,#f4f5ed 70%,#f9f4e8); }
-    .book-stage img { inline-size: 245px; block-size: 346px; object-fit: contain; transform: rotate(-5deg); filter: drop-shadow(14px 16px 15px #193b4b22); }
+    .book-stage img { inline-size: 245px; block-size: 346px; object-fit: contain; filter: drop-shadow(0 8px 12px #193b4b26); }
     .explanations { display: block; }
     .explanations .section-intro { max-inline-size: 680px; margin-inline: auto; text-align: center; }
     .explanations .section-intro h2 { text-wrap: balance; }
@@ -716,7 +728,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .skeleton { background: GrayText; }
     }
   </style>
-<meta name="tgn-release" content="702b2c83a608"><link rel="preload" as="image" href="site-assets/8bc50842ae50.webp" fetchpriority="high"><style>
+<meta name="tgn-release" content="d904d64f175f"><link rel="preload" as="image" href="site-assets/8bc50842ae50.webp" fetchpriority="high"><style>
 /* Paint the real skeleton before the larger fonts, logo and runtime arrive. */
 .is-loading #cover-logo,.is-loading .brand-symbol{background:url('site-assets/391b25bdc22f.webp') center/contain no-repeat}
 .load-recovery{position:fixed;z-index:90;inset:auto 16px 16px;inline-size:min(500px,calc(100% - 32px));margin:auto;padding:14px 18px;border:1px solid #c6d3cb;border-radius:16px;background:#fffdf7;color:#193b52;box-shadow:0 6px 24px #173b4918;display:flex;align-items:center;gap:14px;font-size:14px}
@@ -789,7 +801,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </div>
 
           <div class="cover-actions">
-            <a class="action primary load-region" href="#reviews"><span class="button-fill" aria-hidden="true"></span><span class="loaded-content">استعرض المراجعات</span><span class="button-arrow loaded-content"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="skeleton" aria-hidden="true"></span></a>
+            <a class="action primary load-region" href="#choose-booklet"><span class="button-fill" aria-hidden="true"></span><span class="loaded-content">استعرض المراجعات</span><span class="button-arrow loaded-content"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="skeleton" aria-hidden="true"></span></a>
           </div>
 
           <article class="featured" aria-labelledby="featured-title">
@@ -801,10 +813,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
       </div>
       <div class="hero-foot width">
-        <div class="upcoming">
-          <h2>اختر مذكرة المراجعة</h2>
-          <p><a class="quiet-link" href="#reviews">تقن <bdi>107</bdi></a> · <a class="quiet-link" href="#tgn-221">تقن <bdi>221</bdi></a></p>
-        </div>
+        <nav class="memo-picker" id="choose-booklet" aria-labelledby="picker-title">
+          <h2 id="picker-title">اختر مذكرة المراجعة</h2>
+          <div class="memo-choices">
+            <a class="memo-choice" href="#reviews">
+              <img src="site-assets/7026342498cc.webp" alt="" width="54" height="77" decoding="async" loading="lazy">
+              <span class="choice-copy"><strong>تقن <bdi>107</bdi></strong><span><bdi data-product-price>1.000</bdi> د.ب</span></span>
+              <svg class="icon choice-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="memo-choice" href="#tgn-221">
+              <img src="site-assets/f1dd392c8dd0.webp" alt="" width="54" height="77" decoding="async" loading="lazy">
+              <span class="choice-copy"><strong>تقن <bdi>221</bdi></strong><span><bdi data-product-price>1.000</bdi> د.ب</span></span>
+              <svg class="icon choice-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+        </nav>
       </div>
       <p class="sr-only load-status" id="loading-status" role="status" aria-live="polite"></p>
     </section>
@@ -813,7 +836,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <section class="section width" id="reviews" aria-labelledby="review-title">
       <div class="product-grid">
         <div class="product-copy">
-          <span class="section-label">01 / المراجعات المتاحة</span>
+          <span class="section-label">المراجعات المتاحة</span>
           <h2 id="review-title" data-product-title>تقن <bdi>107</bdi></h2>
           <h3 id="memoranda" data-product-subtitle>مذكرة مراجعة الامتحان النهائي</h3>
           <p class="body-copy">مذكرة مراجعة الامتحان النهائي، مع الوصول إلى المراجعة الإلكترونية والشروح. اطّلع على تفاصيل الباقة، ثم أرسل طلبك عبر واتساب.</p>
@@ -825,23 +848,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </div>
           <p class="request-note">افتح واتساب وأرسل رسالة الطلب الجاهزة. بعد تأكيد الطلب والتحقق من الدفع، تُرسل إليك المذكرة وتفاصيل الوصول إلى المراجعة.</p>
         </div>
-        <figure class="book-stage"><img src="site-assets/7026342498cc.webp" alt="غلاف تقن 107 — مذكرة مراجعة الامتحان النهائي، إعداد إبراهيم علي" width="245" height="346" loading="lazy" decoding="async"></figure>
+        <figure class="book-stage"><img src="site-assets/c1cf1eba15e2.jpg" alt="غلاف تقن 107 — مذكرة مراجعة الامتحان النهائي، إعداد إبراهيم علي" width="1403" height="2000" loading="lazy" decoding="async"></figure>
       </div>
     </section>
 
     <section class="section width" id="tgn-221" aria-labelledby="title-221">
       <div class="product-grid">
         <div class="product-copy">
+          <span class="section-label">المراجعات المتاحة</span>
           <h2 id="title-221">تقن <bdi>221</bdi></h2>
           <h3>مذكرة مراجعة الامتحان النهائي</h3>
+          <p class="body-copy">مذكرة من إعداد إبراهيم علي لمراجعة مقرر تقن 221 قبل الامتحان النهائي.</p>
           <div class="product-offer">
             <div class="price"><bdi class="price-value" data-product-price>1.000</bdi><span class="price-currency">د.ب</span></div>
             <span class="available"><span class="availability-mark"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>متوفر للطلب</span>
           </div>
-          <div class="product-actions"><a class="action primary" data-product-action="order" data-course="tgn-221" href="https://wa.me/97333928495?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D9%85%D8%B0%D9%83%D8%B1%D8%A9%20%D8%AA%D9%82%D9%86%20221%20%D9%84%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%20%D8%A8%D8%B3%D8%B9%D8%B1%201.000%20%D8%AF%D9%8A%D9%86%D8%A7%D8%B1%20%D8%A8%D8%AD%D8%B1%D9%8A%D9%86%D9%8A.%20%D8%A3%D8%B1%D8%AC%D9%88%20%D8%AA%D8%B2%D9%88%D9%8A%D8%AF%D9%8A%20%D8%A8%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D9%88%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%84%D8%A7%D9%85." target="_blank" rel="noopener noreferrer"><span class="button-fill" aria-hidden="true"></span><span>اطلب مذكرة تقن 221</span><span class="button-arrow"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span></a></div>
+          <div class="product-meta"><span><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>مذكرة مراجعة الامتحان النهائي</span></div>
+          <div class="product-actions">
+            <a class="action primary" data-product-action="order" data-course="tgn-221" href="https://wa.me/97333928495?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D9%85%D8%B0%D9%83%D8%B1%D8%A9%20%D8%AA%D9%82%D9%86%20221%20%D9%84%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D8%A7%D9%84%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%20%D8%A8%D8%B3%D8%B9%D8%B1%201.000%20%D8%AF%D9%8A%D9%86%D8%A7%D8%B1%20%D8%A8%D8%AD%D8%B1%D9%8A%D9%86%D9%8A.%20%D8%A3%D8%B1%D8%AC%D9%88%20%D8%AA%D8%B2%D9%88%D9%8A%D8%AF%D9%8A%20%D8%A8%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%20%D9%88%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%84%D8%A7%D9%85." target="_blank" rel="noopener noreferrer"><span class="button-fill" aria-hidden="true"></span><span>اطلب مذكرة تقن 221</span><span class="button-arrow"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></span></a>
+            <a class="action secondary" href="#faq">الأسئلة الشائعة<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+          </div>
           <p class="request-note">أرسل رسالة الطلب عبر واتساب لتصلك تعليمات الدفع واستلام المذكرة.</p>
         </div>
-        <figure class="book-stage"><img src="site-assets/f1dd392c8dd0.webp" alt="غلاف تقن 221 — مذكرة مراجعة الامتحان النهائي، إعداد إبراهيم علي" width="245" height="346" loading="lazy" decoding="async"></figure>
+        <figure class="book-stage"><img src="site-assets/f71cdfd6318e.png" alt="غلاف تقن 221 — مذكرة مراجعة الامتحان النهائي، إعداد إبراهيم علي" width="1403" height="2000" loading="lazy" decoding="async"></figure>
       </div>
     </section>
 
@@ -849,8 +878,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="explanations">
         <div class="section-intro"><span class="section-label">02 / طريقة الطلب</span><h2 id="explanations-title">مراجعتك، بخطوات واضحة.</h2><p class="body-copy">اختر المذكرة وأرسل طلبك عبر واتساب، ثم اتبع تعليمات الدفع والاستلام.</p></div>
         <ol class="steps" role="list">
-          <li><span class="step-number" aria-hidden="true">01</span><div><h3>اختر المراجعة</h3><p>اختر تقن 107 أو تقن 221 واطّلع على تفاصيل المذكرة وسعرها.</p><a class="quiet-link" href="#reviews">استعرض المذكرتين<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
-          <li><span class="step-number" aria-hidden="true">02</span><div><h3>أرسل طلبك</h3><p>افتح واتساب وأرسل رسالة الطلب الجاهزة، ثم اتبع تعليمات الدفع التي تصلك في المحادثة.</p><a class="action primary step-action" href="#reviews"><span class="button-fill" aria-hidden="true"></span><span>اختر مذكرة للطلب</span><span class="button-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div></li>
+          <li><span class="step-number" aria-hidden="true">01</span><div><h3>اختر المراجعة</h3><p>اختر تقن 107 أو تقن 221 واطّلع على تفاصيل المذكرة وسعرها.</p><a class="quiet-link" href="#choose-booklet">استعرض المذكرتين<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
+          <li><span class="step-number" aria-hidden="true">02</span><div><h3>أرسل طلبك</h3><p>افتح واتساب وأرسل رسالة الطلب الجاهزة، ثم اتبع تعليمات الدفع التي تصلك في المحادثة.</p><a class="action primary step-action" href="#choose-booklet"><span class="button-fill" aria-hidden="true"></span><span>اختر مذكرة للطلب</span><span class="button-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div></li>
           <li><span class="step-number" aria-hidden="true">03</span><div><h3>استلم المذكرة</h3><p>بعد تأكيد الطلب والتحقق من الدفع، تصلك تفاصيل استلام المذكرة التي اخترتها.</p><a class="quiet-link" href="#contact">للمساعدة ومتابعة الطلب<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></li>
         </ol>
       </div>
